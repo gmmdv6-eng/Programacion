@@ -9,8 +9,25 @@ public class main {
         Scanner sc = new Scanner(System.in);
         CuentaBancaria cuenta1 = new CuentaBancaria("Gabriel", "123456789", "Damtarde", 10000);
         int opcion;
+        int intento = 1;
+        int MAX_INTENTOS = 3;
+        int cantidad;
+        double tasaDevaluacion;
+        String contraseña;
         boolean continuar = true;
 
+                while (intento <= MAX_INTENTOS && !continuar) {
+            System.out.print("Introduce la contraseña: ");
+            contraseña = sc.nextLine();
+
+            if (contraseña.equals(cuenta.contraseña)) {
+                System.out.println("Bienvenid@ " + cuenta.titular + "!");
+                continuar = true;
+            }
+
+            intento++;
+        }
+        while (continuar){
         do {
             System.out.println("Gestion Bancaria");
             System.out.println("1. Ingresar dinero");
@@ -32,10 +49,25 @@ public class main {
                 cuenta1.mostrarDatos();
                     break;
                 case 4:
-                
+                 System.out.println(
+                        cuenta.tieneDeudas() ?
+                        "Tiene deudas en su cuenta"
+                        :
+                        "Actualmente no tiene deudas"
+                    );
                     break;
                 case 5:
-                
+                  System.out.print("Introduce el número de años: ");
+                    cantidad = sc.nextInt(); // reciclo variable "cantidad"
+
+                    System.out.print("Introduce una tasa de devaluación: ");
+                    tasaDevaluacion = sc.nextDouble();
+
+                    System.out.println(
+                        "En " + cantidad + " años su saldo valdrá "
+                        + cuenta.calcularDevaluacion(cantidad, tasaDevaluacion)
+                        + "€"
+                    );
                     break;
                 case 6:
                 System.out.println("Saliendo de el programa");
@@ -48,4 +80,5 @@ public class main {
         } while (continuar);
         sc.close();
     }
+}
 }
