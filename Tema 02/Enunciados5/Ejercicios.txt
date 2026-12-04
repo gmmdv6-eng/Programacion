@@ -1,0 +1,49 @@
+Ejercicio 1: Gestión de un parque zoológico
+Se desea desarrollar una aplicación para gestionar la actividad de un parque zoológico.
+El zoológico cuenta con diferentes animales, cuidadores y recintos.
+Cada animal tiene un número identificativo, un nombre, una especie y un sexo
+(macho/hembra/hermafrodita).
+Cada cuidador tiene un número identificativo, un nombre y dos apellidos.
+Un recinto es una zona delimitada dentro del zoológico en la que vive un conjunto de
+animales. Cada recinto tiene un nombre y un área en metros cuadrados. Además,
+todos los recintos tienen prohibido superar una capacidad máxima de animales, que
+será la misma para todos.
+Un animal pertenece a un solo recinto. Un cuidador puede trabajar en uno o varios
+recintos.
+La aplicación partirá de unos objetos creados en código y ofrecerá las siguientes
+opciones:
+• Ver todos los animales de un recinto: se introduce el nombre del recinto
+deseado y se muestran los datos de sus animales.
+• Ver todos los cuidadores de un recinto: se introduce el nombre del recinto
+deseado y se muestran los datos de los cuidadores que trabajan en él.
+• Trasladar a un animal: se introduce el identificador de un animal y el nombre
+de un recinto, al cual será trasladado.
+• Obtener estadísticas generales del zoológico: se muestra la densidad
+habitacional (número de animales por metro cuadrado) de cada recinto.
+Ejercicio 2: Sistema de gestión de una academia
+Una academia desea informatizar la gestión de sus cursos, profesores y alumnos.
+La academia ofrece diferentes cursos, cada uno de ellos impartido por un profesor y
+compuesto por un conjunto de alumnos matriculados. Los alumnos pueden
+matricularse en varios cursos y obtener diferentes calificaciones en las actividades
+realizadas.
+Los cursos tienen nombre y capacidad máxima de alumnos.
+Los profesores tienen DNI, departamento al que pertenece, nombre, primer apellido y
+segundo apellido.
+Los alumnos tienen DNI, nombre, primer apellido, segundo apellido y fecha de
+nacimiento.
+La aplicación ofrecerá las siguientes opciones:
+• Crear cursos, profesores y alumnos: se elige cuál de los tres, se piden los datos
+pertinentes y se hace el registro.
+• Matricular alumnos en cursos: se introduce el DNI del alumno y el nombre del
+curso en el cual se le registrará.
+• Registrar calificación del alumno: se introducen todas las notas de las
+actividades realizadas (pueden tener decimales) y la media de estas se le asigna
+al alumno.
+• Consultar los alumnos matriculados en un curso: se introduce el nombre del
+curso y se muestra cuántos alumnos hay matriculados en él.
+• Comprobar si un alumno ha superado un curso: si tiene una nota igual o
+superior a 5.
+• Mostrar un listado de los alumnos con mejores resultados: el o los alumnos
+con la máxima nota.
+• Obtener estadísticas generales de la academia: número de aprobados y
+número de suspensos en cada curso, así como en total.
