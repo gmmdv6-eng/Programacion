@@ -13,20 +13,35 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         boolean continuar = true;
         int opcion = 0;
+        Alumno alumno1 = new Alumno();
+        Profesor profe1 = new Profesor();
+        Curso curso1 = new Curso();
+
+        Alumno [] alumnos = new Alumno[5];
+        Profesor [] profesores = new Profesor[5];
+        Curso [] cursos = new Curso[5];
         do {
             System.out.println("Elige que quieres crear");
             System.out.println("1. Crear alumno");
             System.out.println("2. Crear profesor");
             System.out.println("3. Crear curso");
+            opcion = sc.nextInt();
+            sc.nextLine();
             switch (opcion) {
                 case 1:
-                crearAlumno(sc, null)
+                Alumno nuevo = crearAlumno(sc, alumno1);
+                for (int i = 0; i < alumnos.length; i++) {
+                    if (alumnos[i] == null) {
+                        alumnos[i]= nuevo;
+                        break;
+                    }
+                }
                     break;
                 case 2:
-
+                crearProfesor(sc, profe1);
                     break;
                 case 3:
-
+                crearCurso(sc, curso1);
                     break;
                 default:
                     break;
@@ -46,7 +61,7 @@ public class Main {
         System.out.println("Digame el segundo apellido");
         String apellido2 = sc.nextLine();
         System.out.println("Dime la fecha");
-        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd-mm-aa");
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd-mm-yy");
         LocalDate fechaNacimiento = LocalDate.parse(sc.nextLine(), formato);
         Alumno nuevoAlumno = new Alumno(dni, nombre, apellido1, apellido2, fechaNacimiento);
         return nuevoAlumno;
@@ -76,6 +91,17 @@ public class Main {
         int numMaxAlumnos = sc.nextInt();
         Curso nuevoCurso = new Curso(nombre, numMaxAlumnos, null, null);
         return nuevoCurso;
+    }
+
+    public static void matricularAlumno(Scanner sc, Alumno alumnos, Curso cursos){
+       System.out.println("Dime el dni");
+       String dni = sc.nextLine();
+       System.out.println("En que curso quieres introducirlo");
+       String nombreCurso = sc.nextLine();
+       
+
+ 
+   
     }
 
     /*
