@@ -29,20 +29,30 @@ public class Main {
             sc.nextLine();
             switch (opcion) {
                 case 1:
-                Alumno nuevo = crearAlumno(sc, alumno1);
+                Alumno nuevoAlumno = crearAlumno(sc, alumno1);
                 for (int i = 0; i < alumnos.length; i++) {
                     if (alumnos[i] == null) {
-                        alumnos[i]= nuevo;
+                        alumnos[i]= nuevoAlumno;
                         break;
                     }
                 }
                     break;
                 case 2:
-                crearProfesor(sc, profe1);
-                    break;
+                Profesor nuevoProfe = crearProfesor(sc, profe1);
+                for (int i = 0; i < profesores.length; i++) {
+                    if (profesores[i] == null) {
+                        profesores[i]= nuevoProfe;
+                        break;
+                    }
+                }
                 case 3:
-                crearCurso(sc, curso1);
-                    break;
+                Curso nuevoCurso = crearCurso(sc, curso1);
+                for (int i = 0; i < cursos.length; i++) {
+                    if (cursos[i] == null) {
+                        cursos[i]= nuevoCurso;
+                        break;
+                    }
+                }
                 default:
                     break;
             }
@@ -93,16 +103,15 @@ public class Main {
         return nuevoCurso;
     }
 
-    public static void matricularAlumno(Scanner sc, Alumno alumnos, Curso cursos){
-       System.out.println("Dime el dni");
-       String dni = sc.nextLine();
-       System.out.println("En que curso quieres introducirlo");
-       String nombreCurso = sc.nextLine();
-       
+    public static void matricularAlumno(Scanner sc, Alumno alumnos, Curso cursos) {
+        System.out.println("Dime el dni");
+        String dni = sc.nextLine();
+        System.out.println("En que curso quieres introducirlo");
+        String nombreCurso = sc.nextLine();
 
- 
-   
     }
+
+    
 
     /*
      * Alumno alumno1 = new Alumno("123456A", "Ana", "Yekue", "Mena",
