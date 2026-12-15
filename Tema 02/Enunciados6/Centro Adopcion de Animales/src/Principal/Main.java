@@ -12,10 +12,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         boolean continuar = true;
-        boolean continuar2 = true;
         int opcion;
-        
-        
 
         Perro perro1 = new Perro("Toby", 4, 18.5, "P101", "Labrador", Adiestramiento.ADIESTRADO);
         Perro perro2 = new Perro("Rocky", 7, 26.0, "P102", "Pastor aleman", Adiestramiento.NO_ADIESTRADO);
@@ -29,10 +26,10 @@ public class Main {
 
         Gato[] gatos = { gato1, gato2, gato3 };
 
-        Animal[] animales = {gato1, gato2, gato3, perro1, perro2, perro3 };
+        Animal[] animales = { gato1, gato2, gato3, perro1, perro2, perro3 };
 
         while (continuar) {
-            System.out.println("Bienvenido al Menu");
+            System.out.println("==========Bienvenido al Menu==========");
             System.out.println("1.Mostrar el nombre de todos los animales registrados.");
             System.out.println("2. Buscar el tipo (perro o gato) de un animal a partir de su código identificativo.");
             System.out.println("3. Calcular el peso medio de todos los animales del centro.");
@@ -49,10 +46,10 @@ public class Main {
                     mostrarAnimales(sc, animales);
                     break;
                 case 2:
-
+                    buscartipo(sc, animales);
                     break;
                 case 3:
-
+                    calcularPesoMedio(animales);
                     break;
                 case 4:
 
@@ -72,29 +69,59 @@ public class Main {
                     break;
 
                 default:
+                    System.out.println("Vuelve a intentarlo");
                     break;
             }
         }
-
     }
-
     public static void mostrarAnimales(Scanner sc, Animal[] animales) {
+        // Imprime un mensaje inicial por consola antes de listar los nombres
         System.out.println("Todos los animales son: ");
+        // Bucle que recorre el array desde la posición 0 hasta la última (length - 1)
         for (int i = 0; i < animales.length; i++) {
+            // Accede al animal en la posición 'i' y muestra su atributo 'nombre' por
+            // pantalla
             System.out.println(animales[i].nombre);
         }
-     
+    }
+    public static void buscartipo(Scanner sc, Animal[] animales) {
+        System.out.println("¿Qué ID quieres buscar?");
+        String busqueda = sc.nextLine();
+        boolean encontrado = false;
+
+        for (int i = 0; i < animales.length; i++) {
+            // Comprobamos que no sea null y que el ID coincida
+            if (animales[i] != null && busqueda.equals(animales[i].codigoIdentificativo)) {
+                encontrado = true;
+                // Guardamos el nombre de la clase en un String para compararlo
+                String tipo = animales[i].getClass().getSimpleName();
+                if (tipo.equals("Perro")) {
+                    System.out.println("Es un Perro");
+                } else if (tipo.equals("Gato")) {
+                    System.out.println("Es un Gato");
+                }
+                break; // Cortamos el bucle porque ya lo hemos encontrado
+            }
+        }
+        if (!encontrado) {
+            System.out.println("No se encuentra");
+        }
+    }
+    public static void calcularPesoMedio(Animal[] animales) {
+        int numAnimales = animales.length -1;
+        double pesoTotal =0;
+
+        for (int i = 0; i < numAnimales; i++) {
+            pesoTotal += animales[i].peso;
+        }
+        double mediaFinal = pesoTotal /numAnimales;
+        System.out.println("Media: "+mediaFinal+" kg");
+    }
+    public static void mostrarPerrosAdiestrados (Perro[] perros){
+
+       
     }
 
-    public static void buscartipo(Scanner sc, Animal[] animales) {
-        System.out.println("Que id quieres buscar");
-        if (condition) {
-            
-        }
-        for (int i = 0; i < animales.length; i++) {
-            System.out.println(animales[i].getClass().getSimpleName().equals("Perro"));
-        }
-    }
 }
 // animales[i].class == Perro.class
 // animales[i].getClass.getSimpleName().equals("Perro")
