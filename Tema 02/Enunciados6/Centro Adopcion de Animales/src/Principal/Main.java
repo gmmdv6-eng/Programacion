@@ -52,16 +52,16 @@ public class Main {
                     calcularPesoMedio(animales);
                     break;
                 case 4:
-
+                perrosAdiestrados(perros);
                     break;
                 case 5:
-
+                gatosDeInterior(gatos);
                     break;
                 case 6:
-
+                buscarAnimalPorNombre(sc, animales);
                     break;
                 case 7:
-
+                contadorDePerrosYGatos(animales);
                     break;
                 case 8:
                     System.out.println("Saliendo de el programa");
@@ -108,18 +108,68 @@ public class Main {
         }
     }
     public static void calcularPesoMedio(Animal[] animales) {
-        int numAnimales = animales.length -1;
-        double pesoTotal =0;
+        double pesoTotal = 0;
 
-        for (int i = 0; i < numAnimales; i++) {
+        for (int i = 0; i < animales.length; i++) {
             pesoTotal += animales[i].peso;
         }
-        double mediaFinal = pesoTotal /numAnimales;
-        System.out.println("Media: "+mediaFinal+" kg");
-    }
-    public static void mostrarPerrosAdiestrados (Perro[] perros){
 
-       
+        if (animales.length > 0) {
+            double pesoMedio = pesoTotal / animales.length;
+            System.out.println("Media: " + pesoMedio);
+        }
+    }
+
+    public static void perrosAdiestrados(Perro[] perros){
+        for (int i = 0; i < perros.length; i++) {
+            if (perros[i].adiestramiento == Adiestramiento.ADIESTRADO) {
+                System.out.println("Nombre: " + perros[i].nombre + " | raza: " + perros[i].raza + " | adiestramiento: " + perros[i].adiestramiento);
+            }
+        }
+
+    }
+    public static void gatosDeInterior(Gato[] gatos){
+        for (int i = 0; i < gatos.length; i++) {
+            if (gatos[i].costumbre == Costumbre.INTERIOR) {
+                System.out.println("Nombre: " + gatos[i].nombre + " | color: " + gatos[i].color + " | costumbre: " + gatos[i].costumbre);
+            }
+        }
+    }
+
+    public static void buscarAnimalPorNombre(Scanner sc, Animal[] animales){
+        System.out.println("Escribe el nombre del animal: ");
+        String nomAnimal = sc.nextLine();
+        boolean encontrado = false;
+        for (int i = 0; i < animales.length; i++) {
+            if (animales[i] != null && nomAnimal.equals(animales[i].nombre)) {
+                encontrado = true;
+                System.out.println("El nombre del animal existe en este sistema");
+                break;
+            }
+        }
+        if (!encontrado) {
+            System.out.println("El nombre del animal no existe en este sistema");
+        }
+
+    }
+
+    public  static void contadorDePerrosYGatos(Animal[] animales){
+        int contadorPerros = 0;
+        int contadorGatos = 0;
+        for (int i = 0; i < animales.length; i++) {
+            if (animales[i] == null) {
+                continue;
+            }
+            String tipo = animales[i].getClass().getSimpleName();
+            
+            if (tipo.equals("Perro")) {
+                contadorPerros++;
+            } else if (tipo.equals("Gato")) {
+                contadorGatos++;
+            }
+        }
+        System.out.println("Perros: " + contadorPerros);
+        System.out.println("Gatos: " + contadorGatos);
     }
 
 }
